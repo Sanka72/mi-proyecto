@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispensador Intel·ligent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="homeScreen" class="screen active">
+
+        <div class="header">
+            Horari de Medicació
+            <!-- Botó + per afegir nova pastilla -->
+            <div class="fab" onclick="mostrarAdd()">+</div>
+        </div>
+
+        <!-- Aquí es mostraran les properes preses -->
+        <div id="scheduleList"></div>
+
+        <!-- Botó per sincronitzar l'hora amb l'Arduino -->
+        <button onclick="sincronitzar()">Sincronitzar Hora</button>
+
+    </div>
+
+    <!-- PANTALLA AFEGIR PASTILLA -->
+    <div id="addScreen" class="screen">
+
+        <div class="back" onclick="tornarHome()">← Tornar</div>
+
+        <div class="header">Afegir Pastilla</div>
+
+        <input type="text" id="name" placeholder="Nom medicament">
+        <input type="time" id="time">
+
+        <select id="container">
+            <option value="1">Contenidor 1</option>
+            <option value="2">Contenidor 2</option>
+            <option value="3">Contenidor 3</option>
+            <option value="4">Contenidor 4</option>
+        </select>
+
+        <button onclick="guardar()">Desar</button>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
